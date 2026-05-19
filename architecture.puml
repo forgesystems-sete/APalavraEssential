@@ -1,0 +1,145 @@
+@startuml
+' ============================================================
+' APalavraEssential — Diagramas de Arquitetura (PlantUML)
+' ============================================================
+
+' ------------------------------------------------------------
+' NÍVEL 1 — CONTEXTO
+' ------------------------------------------------------------
+title Diagrama de Contexto — APalavraEssential
+
+actor "Visitante" as user
+actor "Administrador" as admin
+
+rectangle "APalavraEssential\n[Plataforma de Conteúdo]" as sistema {
+  usecase "Ler palavras" as UC1
+  usecase "Cadastrar-se / Login" as UC2
+  usecase "Publicar palavras" as UC3
+  usecase "Gerenciar categorias" as UC4
+}
+
+user --> UC1
+user --> UC2
+admin --> UC3
+admin --> UC4
+
+@enduml
+
+@startuml
+' ------------------------------------------------------------
+' NÍVEL 2 — CONTAINERS
+' ------------------------------------------------------------
+title Diagrama de Containers — APalavraEssential
+
+actor "Usuário" as user
+
+package "APalavraEssential" {
+  [Aplicação Web\n(Razor Pages)] as web
+  [Banco de Dados\n(SQLite)] as db
+}
+
+user --> web : HTTPS
+web --> db : Entity Framework Core
+
+@enduml
+
+@startuml
+' ------------------------------------------------------------
+' NÍVEL 3 — COMPONENTES
+' ------------------------------------------------------------
+title Diagrama de Componentes — APalavraEssential
+
+package "Pages" {
+  [Home] as home
+  [Palavras] as palavras
+  [Livro] as livro
+  [Sobre] as sobre
+  [Login] as login
+  [Cadastro] as cadastro
+  [Admin/Index] as admin
+  [Admin/Login] as adminlogin
+  [Admin/Logout] as adminlogout
+}
+
+package "Data" {
+  [AppDbContext] as ctx
+}
+
+package "Models" {
+  [Palavra] as modelP
+  [Categoria] as modelC
+  [Usuario] as modelU
+}
+
+home ..> ctx
+palavras --> ctx
+livro --> ctx
+sobre ..> ctx
+login --> ctx
+cadastro --> ctx
+admin --> ctx
+adminlogin ..> ctx
+adminlogout ..> ctx
+ctx --> modelP
+ctx --> modelC
+ctx --> modelU
+
+@enduml
+
+@startuml
+' ------------------------------------------------------------
+' DIAGRAMA DE DOMÍNIO — ENTIDADES
+' ------------------------------------------------------------
+title Diagrama de Domínio — Entidades
+
+class Palavra {
+  +int Id
+  +string Titulo
+  +string Conteudo
+  +DateTime DataCriacao
+  +int CategoriaId
+  +Categoria? Categoria
+}
+
+class Categoria {
+  +int Id
+  +string Nome
+}
+
+class Usuario {
+  +int Id
+  +string Nome
+  +string Email
+  +string SenhaHash
+  +string Role
+}
+
+Palavra "1" --> "1" Categoria
+
+@enduml
+
+@startuml
+' ------------------------------------------------------------
+' FLUXO DE LOGIN
+' ------------------------------------------------------------
+title Fluxo de Login — APalavraEssential
+
+actor "Usuário" as user
+participant "Login.cshtml" as page
+participant "LoginModel" as model
+participant "AppDbContext" as db
+participant "Cookie" as cookie
+
+user -> page: GET /Login
+page -> user: Exibe formulário
+user -> page: POST (email, senha)
+page -> model: OnPostAsync()
+model -> db: FirstOrDefaultAsync(u => u.Email == email)
+db --> model: Usuario?
+model -> model: BCrypt.Verify(senha, hash)
+model -> model: Cria ClaimsPrincipal
+model -> cookie: HttpContext.SignInAsync()
+model --> page: Redirect (Admin ou Home)
+page -> user: Redireciona
+
+@enduml
