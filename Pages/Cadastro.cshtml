@@ -1,0 +1,38 @@
+@page "/Cadastro"
+@model APalavraEssential.Pages.CadastroModel
+@{
+    ViewData["Title"] = "Cadastrar";
+}
+
+<div class="login-card">
+    <h2 class="section-title">Criar Conta</h2>
+
+    @if (!string.IsNullOrEmpty(Model.Sucesso))
+    {
+        <p style="color:var(--primary);">@Model.Sucesso</p>
+        <p><a href="/Login">Ir para o login →</a></p>
+    }
+    else
+    {
+        @if (!string.IsNullOrEmpty(Model.Erro))
+        {
+            <p class="erro">@Model.Erro</p>
+        }
+
+        <form method="post">
+            <div>
+                <label for="nome">Nome</label>
+                <input asp-for="Nome" id="nome" required />
+            </div>
+            <div>
+                <label for="email">E-mail</label>
+                <input asp-for="Email" type="email" id="email" required />
+            </div>
+            <div>
+                <label for="senha">Senha</label>
+                <input asp-for="Senha" type="password" id="senha" required />
+            </div>
+            <button type="submit">Cadastrar</button>
+        </form>
+    }
+</div>

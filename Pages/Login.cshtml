@@ -1,0 +1,30 @@
+@page "/Login"
+@model APalavraEssential.Pages.LoginModel
+@{
+    ViewData["Title"] = "Entrar";
+}
+
+<div class="login-card">
+    <h2 class="section-title">Entrar</h2>
+
+    @if (!string.IsNullOrEmpty(Model.Erro))
+    {
+        <p class="erro">@Model.Erro</p>
+    }
+
+    <form method="post">
+        <div>
+            <label for="email">E-mail</label>
+            <input asp-for="Email" type="email" id="email" required />
+        </div>
+        <div>
+            <label for="senha">Senha</label>
+            <input asp-for="Senha" type="password" id="senha" required />
+        </div>
+        <button type="submit">Entrar</button>
+    </form>
+
+    <p style="text-align:center; margin-top:16px;">
+        Não tem conta? <a href="/Cadastro">Cadastre-se</a>
+    </p>
+</div>

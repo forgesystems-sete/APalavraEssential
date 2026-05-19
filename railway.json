@@ -1,0 +1,10 @@
+{
+  "build": {
+    "builder": "DOCKERFILE",
+    "dockerfilePath": "Dockerfile"
+  },
+  "deploy": {
+    "startCommand": "dotnet APalavraEssential.dll",
+    "restartPolicyType": "ON_FAILURE"
+  }
+}

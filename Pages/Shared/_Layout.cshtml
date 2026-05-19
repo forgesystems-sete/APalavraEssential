@@ -1,0 +1,48 @@
+@{
+    var isAuthenticated = User.Identity?.IsAuthenticated ?? false;
+    var isAdmin = User.IsInRole("Admin");
+}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@(ViewData["Title"] ?? "A Palavra")</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <header>
+        <h1>Palavras</h1>
+        <p>Reflexões para edificação</p>
+    </header>
+    <nav>
+        <a asp-page="/Index" class="@(Context.Request.Path == "/" ? "active" : "")">Início</a>
+        <a asp-page="/Palavra/Index" class="@(Context.Request.Path.StartsWithSegments("/Palavra") ? "active" : "")">Palavra</a>
+        <a asp-page="/Livro/Index" class="@(Context.Request.Path.StartsWithSegments("/Livro") ? "active" : "")">Livro</a>
+        <a asp-page="/Sobre" class="@(Context.Request.Path.StartsWithSegments("/Sobre") ? "active" : "")">Sobre</a>
+
+        @if (isAuthenticated)
+        {
+            @if (isAdmin)
+            {
+                <a asp-page="/Admin/Index" class="@(Context.Request.Path.StartsWithSegments("/Admin/Index") ? "active" : "")">Admin</a>
+            }
+            <span style="color:var(--muted);">@User.Identity?.Name</span>
+            <form asp-page="/Admin/Logout" method="post" style="display:inline;">
+                <button type="submit" style="background:none; border:none; color:var(--muted); cursor:pointer; font-size:14px;">Sair</button>
+            </form>
+        }
+        else
+        {
+            <a asp-page="/Login" class="@(Context.Request.Path.StartsWithSegments("/Login") ? "active" : "")">Entrar</a>
+            <a asp-page="/Cadastro" class="@(Context.Request.Path.StartsWithSegments("/Cadastro") ? "active" : "")">Cadastrar</a>
+        }
+    </nav>
+    <main>
+        @RenderBody()
+    </main>
+    <footer>
+        Somente a Deus seja a glória
+    </footer>
+</body>
+</html>

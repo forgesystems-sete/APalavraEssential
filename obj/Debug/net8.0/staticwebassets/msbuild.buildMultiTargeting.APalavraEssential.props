@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="../build/APalavraEssential.props" />
+</Project>

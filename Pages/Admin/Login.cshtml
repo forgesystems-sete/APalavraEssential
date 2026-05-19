@@ -1,0 +1,22 @@
+@page
+@model APalavraEssential.Pages.Admin.LoginModel
+@{
+    ViewData["Title"] = "Acesso Admin";
+}
+
+<div class="login-card">
+    <p class="section-title" style="margin:0 0 20px;">Acesso restrito</p>
+
+    @if (!string.IsNullOrEmpty(Model.Erro))
+    {
+        <p class="erro">@Model.Erro</p>
+    }
+
+    <form method="post">
+        <div>
+            <label for="senha">Senha</label>
+            <input asp-for="Senha" type="password" id="senha" autocomplete="current-password" autofocus />
+        </div>
+        <button type="submit">Entrar →</button>
+    </form>
+</div>

@@ -1,0 +1,36 @@
+@page
+@model APalavraEssential.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Admin — Nova Palavra";
+}
+
+@if (TempData["Sucesso"] != null)
+{
+    <p style="color:var(--primary); margin-bottom:16px;">✓ @TempData["Sucesso"]</p>
+}
+
+<form method="post" style="max-width:540px;">
+    <div>
+        <label for="Titulo">Título</label>
+        <input asp-for="Titulo" id="Titulo" placeholder="Título da palavra" />
+        <span asp-validation-for="Titulo" style="color:#c0392b; font-size:12px;"></span>
+    </div>
+
+    <div>
+        <label for="CategoriaId">Categoria</label>
+        <select asp-for="CategoriaId" id="CategoriaId">
+            @foreach (var c in Model.Categorias)
+            {
+                <option value="@c.Id">@c.Nome</option>
+            }
+        </select>
+    </div>
+
+    <div>
+        <label for="Conteudo">Conteúdo (máx. 5.000 caracteres)</label>
+        <textarea asp-for="Conteudo" id="Conteudo" rows="8" placeholder="Digite a reflexão..."></textarea>
+        <span asp-validation-for="Conteudo" style="color:#c0392b; font-size:12px;"></span>
+    </div>
+
+    <button type="submit">Salvar</button>
+</form>
